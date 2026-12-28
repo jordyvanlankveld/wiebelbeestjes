@@ -148,6 +148,10 @@ h1{font-size:clamp(42px,min(10.5vw,16vh),130px);-webkit-text-stroke-width:clamp(
 @media(max-height:480px) and (min-aspect-ratio:1/1){#tlist .btn{width:auto;min-height:44px;font-size:17px;border-radius:16px}#tvel{inset:62px 90px 74px}#tdl{height:56px;min-height:0;bottom:8px}.low{gap:14px}#title .low{flex-wrap:nowrap}#title .who{gap:6px}#title .who button{width:46px}#title .btn:not(#go){font-size:17px;padding:4px 10px}#go{font-size:26px;padding:8px 26px}}
 @media(prefers-reduced-motion:reduce){#mz.speelt,#lied .nm.pop{animation:none}#acts .fire{animation:none}}
 @media(min-aspect-ratio:1/1){#title .low{flex-wrap:nowrap;gap:clamp(8px,1.2vw,18px)}#title .who{gap:clamp(5px,.8vw,14px)}#title .who button{width:clamp(44px,5.4vw,88px)}#title .btn:not(#go){font-size:clamp(16px,2vw,30px);padding:6px clamp(9px,1.3vw,26px);gap:7px}#title .btn:not(#go) svg{width:clamp(22px,2.8vw,42px);height:clamp(22px,2.8vw,42px)}}
+#tvorm{position:absolute;left:max(14px,env(safe-area-inset-left));top:54%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}#tvorm button{width:min(17vh,118px);padding:4px 4px 6px;border:4px solid var(--k);border-radius:22px;background:var(--w);font-weight:800;font-size:clamp(13px,2.2vh,17px);line-height:1.1;display:flex;flex-direction:column;align-items:center}#tvorm button[aria-pressed=true]{background:var(--y)}#tvorm img{width:78%;aspect-ratio:1;object-fit:contain}
+@media(min-aspect-ratio:1/1){#tvel{left:calc(min(17vh,118px) + 34px)}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#tvorm{gap:6px;top:calc(50% + 34px)}#tvorm button{width:78px;height:78px;padding:2px;border-width:3px;border-radius:16px;font-size:12px}#tvorm img{width:52px}#tvel{left:110px!important;right:90px!important}}
+@media(max-aspect-ratio:1/1){#tvorm{left:12px;right:12px;top:auto;bottom:116px;transform:none;flex-direction:row;justify-content:center}#tvorm button{width:min(27vw,130px)}#tvorm img{width:min(15vw,90px)}#tvel{bottom:calc(132px + min(15vw,90px) + 46px)!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sh" cx=".34" cy=".22" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#35264f" stop-opacity=".38"/></radialGradient></defs></svg>
 <canvas id="gl"></canvas>
@@ -164,7 +168,7 @@ h1{font-size:clamp(42px,min(10.5vw,16vh),130px);-webkit-text-stroke-width:clamp(
 <section class="s" id="evo"><h2 class="nm" id="etit"></h2><div id="estage"><div id="eoud"></div><div id="enieuw"></div><div id="ebel"></div></div><button class="btn" id="eok"><span class="key">✕</span><span>Wauw!</span></button></section>
 <section class="s" id="book"><div class="in"><div id="grid"></div><div id="card"></div></div></section>
 <section class="s" id="plaat"><h2 class="nm">Kies een kleurplaat!</h2><div id="tlist"></div></section>
-<section class="s" id="tek"><h2 class="nm" id="tnm"></h2><div id="tvel"><div id="tbezig"><span>Ik teken…</span><i></i></div><div id="tblad"></div></div><button class="btn" id="tdl"></button></section>
+<section class="s" id="tek"><h2 class="nm" id="tnm"></h2><div id="tvel"><div id="tbezig"><span>Ik teken…</span><i></i></div><div id="tblad"></div></div><div id="tvorm"></div><button class="btn" id="tdl"></button></section>
 <section class="s kies" id="lied"><h2 class="nm" id="ltit"></h2><div id="lkies"></div><div id="lzet"></div><div id="ltekst"></div><div id="lknop"><button class="btn" id="lstop"></button><button class="btn" id="lspring"></button><button class="btn" id="lmee"></button></div></section>
 </main>
 <div class="hud l"><button class="btn" id="back" aria-label="Terug"></button></div>
@@ -572,13 +576,14 @@ function beast(i,st=0){const c=C[i],sup=st>1;const o=new TH.Group(),g=new TH.Gro
 <script>
 /* Tekenmachine: maakt van elk 3D-beestje een kleurplaat (lijntekening) en pakt die in als A4-pdf.
    Er is geen lijst met tekeningen: alles komt uit C in beestjes.js, dus een nieuw beestje heeft vanzelf een kleurplaat. */
-const Tekenmachine=({R,icoon})=>{
+const Tekenmachine=({R,icoon,naam})=>{
+/* een nummer is het beestje + 1000 keer de vorm: 0 gewoon, 1 geëvolueerd, 2 super */
 const kap=(v,a,b)=>Math.max(a,Math.min(b,v)),tik=()=>new Promise(r=>setTimeout(r));
 /* ---- 1. beestje van voren in drie lagen: kleur, richting van het vlak, diepte ---- */
 let lagen=null;
 function kiek(i,N){
  const T=THREE;lagen??={c:new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false}),n:new T.MeshNormalMaterial({side:T.DoubleSide}),d:new T.ShaderMaterial({side:T.DoubleSide,uniforms:{a:{value:0},b:{value:1}},vertexShader:'varying float z;void main(){vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;gl_Position=projectionMatrix*p;}',fragmentShader:'varying float z;uniform float a,b;void main(){float v=clamp((z-a)/(b-a),0.,1.)*255.;gl_FragColor=vec4(floor(v)/255.,fract(v),0.,1.);}'})};
- const sc=new T.Scene(),cam=new T.PerspectiveCamera(20,1,.5,60),o=beast(i,0),an=o.userData.an;o.userData.enc=1;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(20,1,.5,60),o=beast(i%1000,i/1000|0),an=o.userData.an;o.userData.enc=1;
  const rust=()=>{for(let k=0;k<20;k++)an?.(.4+k*.002)};rust();
  /* losse dingen die om het beestje heen draaien, laten we weg */
  {const L=o.children[0]?.children||[],P=L.map(c=>c.position.clone());an?.(1.3);const Q=L.map(c=>c.position.clone());rust();L.forEach((c,k)=>{if(c.isGroup&&(Math.hypot(P[k].x-Q[k].x,P[k].z-Q[k].z)>.45||Math.hypot(c.position.x,c.position.z)>1.3))c.visible=false})}
@@ -636,10 +641,10 @@ async function klein(i){const m=new Image();m.src=icoon(i);await m.decode();if(m
 const rooster=(n,W,H)=>{let b=null;for(let k=1;k<=n;k++){const r=Math.ceil(n/k),m=Math.min(W/k,H/r);if(!b||m>b.m)b={k,r,m}}return b};
 async function een(i){/* een beestje groot, met een klein voorbeeld in kleur */
  const W=210,H=297,[k,x]=blad(W,H);const l=lijn(i,TEK.groot,7*TEK.groot/1800);await tik();
- const nat=C[i].s=='water',kou=C[i].s=='kerst'||C[i].s=='sneeuw';
+ const c=C[i%1000],nat=c.s=='water',kou=c.s=='kerst'||c.s=='sneeuw';
  if(nat){D.bodem(x,W,H);[[20,34,8],[34,60,4],[16,92,5],[188,150,5],[178,30,7],[192,48,4],[14,170,4],[196,200,6]].forEach(b=>D.bel(x,...b))}else if(kou){D.bodem(x,W,H);[[24,26,9],[186,26,9],[52,14,5],[158,14,5],[14,84,6],[16,150,5],[196,150,6]].forEach(b=>D.vlok(x,...b))}else{D.zon(x,24,24);D.wolk(x,150,12)}
  if(!nat&&!kou){[14,48,166,196].forEach((b,j)=>D.bloem(x,b,262+j%2*7));D.gras(x,W,H)}
- titel(x,C[i].n,W/2,nat||kou?28:50,18,'#fff',nat||kou?140:180);past(x,l,17,64,176,l.width>l.height*1.25?190:205);
+ titel(x,naam(i%1000,i/1000|0),W/2,nat||kou?28:50,18,'#fff',nat||kou?140:180);past(x,l,17,64,176,l.width>l.height*1.25?190:205);
  const V=[162,62,40,42];x.beginPath();x.fillStyle='#fff';const q=new Path2D();q.moveTo(V[0]+4,V[1]);q.arcTo(V[0]+V[2],V[1],V[0]+V[2],V[1]+V[3],4);q.arcTo(V[0]+V[2],V[1]+V[3],V[0],V[1]+V[3],4);q.arcTo(V[0],V[1]+V[3],V[0],V[1],4);q.arcTo(V[0],V[1],V[0]+V[2],V[1],4);q.closePath();x.lineWidth=.7;vorm(x,q);past(x,await klein(i),V[0]+3,V[1]+3,V[2]-6,V[3]-6,1);
  return[{k,W,H}]}
 async function veel(t,I,stap){/* een groep: bladzijde om te kleuren en dezelfde bladzijde in kleur; bij heel veel beestjes meer bladzijden */
@@ -1991,16 +1996,18 @@ function lTik(dt){if(mus){const v=(scr=='lied'?.95:scr=='enc'?.3:.5)*(performanc
 $('lgo').onclick=$('mz').onclick=toLied;$('lstop').onclick=()=>goBack();$('lmee').onclick=()=>{FX.ok();lUit();say('De muziek gaat met je mee!',1)};
 $('lspring').onclick=()=>{if(!jy){jv=8.4;FX.jump()}plek.forEach((g,i)=>g&&setTimeout(()=>{if(scr=='lied'&&!g.userData.reis)g.userData.ds+=1.5},i*40));burst(innerWidth/2,innerHeight*.45,['note','star','heart'],16);rumble(120,.5)};
 /* ---------- kleurplaten: het spel tekent ze zelf (tekenen.js), dus elk nieuw beestje staat er vanzelf bij ---------- */
-const TM=Tekenmachine({R,icoon:i=>{icon(i);return icons[i+'-0']}}),SRT={water:'Waterbeestjes',vuur:'Vuurbeestjes',plant:'Plantenbeestjes',lekkers:'Lekkere beestjes',dieren:'Dierenbeestjes',kerst:'Kerstbeestjes',springen:'Springbeestjes',lucht:'Luchtbeestjes',muziek:'Muziekbeestjes'};
+const TM=Tekenmachine({R,naam,icoon:n=>{const i=n%1000,u=n/1000|0;icon(i,u);return icons[i+'-'+u]}}),SRT={water:'Waterbeestjes',vuur:'Vuurbeestjes',plant:'Plantenbeestjes',lekkers:'Lekkere beestjes',dieren:'Dierenbeestjes',kerst:'Kerstbeestjes',springen:'Springbeestjes',lucht:'Luchtbeestjes',muziek:'Muziekbeestjes'};
 let tnr=0,tpdf=null,tfoc=null;
 /* een groep komt erbij zodra er vier beestjes van die soort zijn */
 const tgroepen=()=>{const g={};C.forEach((c,i)=>(g[c.s]??=[]).push(i));return[['Alle beestjes','ster',C.map((_,i)=>i)],...Object.entries(g).filter(e=>e[1].length>3).sort((a,b)=>b[1].length-a[1].length).map(([s,I])=>[SRT[s]||s[0].toUpperCase()+s.slice(1),SOORT[s][0],I])]};
 function toPlaat(){FX.ok();const G=tgroepen(),vol=C.map((_,i)=>i).reverse();if(!$('tlist').children.length){$('tlist').innerHTML='<div class="tgr">'+G.map((g,j)=>`<button class="btn ${j?'':'alle'}">${sh(j?g[1]:'star')}<span>${g[0]}</span></button>`).join('')+'</div>'+vol.map(i=>`<button aria-label="Kleurplaat ${C[i].n}">${icon(i)}</button>`).join('');[...$('tlist').querySelectorAll('.btn')].forEach((b,j)=>b.onclick=()=>teken(b,G[j][0],G[j][2]));[...$('tlist').children].slice(1).forEach((b,j)=>b.onclick=()=>teken(b,C[vol[j]].n,[vol[j]]))}
  show('plaat',$('tlist').querySelector('button'));say('Kies een kleurplaat!')}
-async function teken(b,naam,I){tfoc=b;const n=++tnr;tpdf=null;FX.ok();$('tnm').textContent=naam;$('tblad').innerHTML='';$('tbezig').style.setProperty('--v','0%');$('tek').classList.add('bezig');show('tek',$('tdl'));if(I.length==1)say(naam);
+async function teken(b,groep,I,u=0){tfoc=b;const n=++tnr,een=I.length==1,naamP=een?naam(I[0],u):groep+['',' evolutie',' super'][u];tpdf=null;FX.ok();$('tnm').textContent=een?naamP:groep;$('tblad').innerHTML='';$('tbezig').style.setProperty('--v','0%');
+ $('tvorm').innerHTML=['Gewoon','Evolutie','Super'].map((t,k)=>`<button aria-pressed="${k==u}">${icon(I[0],k)}<span>${t}</span></button>`).join('');[...$('tvorm').children].forEach((q,k)=>q.onclick=()=>{if(k!=u)teken(b,groep,I,k)});
+ $('tek').classList.add('bezig');show('tek',$('tdl'));if(een)say(naamP+'!');else if(u)$('tvorm').children[u].focus({preventScroll:true});
  await even(120);try{const stap=v=>{if(n!=tnr)throw 0;$('tbezig').style.setProperty('--v',Math.round(v*100)+'%')};await document.fonts?.load('900 40px Grandstander').catch(()=>{});
-  const B=I.length>1?await TM.veel(naam,I,stap):await TM.een(I[0]);if(n!=tnr)return;$('tblad').className=B.length>1?'twee':'';B.slice(0,2).forEach(p=>$('tblad').append(p.k));
-  tpdf={naam:'Kleurplaat '+naam+'.pdf',blob:await TM.pdf(B,'Kleurplaat '+naam)};if(n!=tnr)return;$('tek').classList.remove('bezig');FX.win();$('tdl').focus({preventScroll:true})}
+  const L=I.map(i=>i+1000*u),B=een?await TM.een(L[0]):await TM.veel(groep,L,stap);if(n!=tnr)return;$('tblad').className=B.length>1?'twee':'';B.slice(0,2).forEach(p=>$('tblad').append(p.k));
+  tpdf={naam:'Kleurplaat '+naamP+'.pdf',blob:await TM.pdf(B,'Kleurplaat '+naamP)};if(n!=tnr)return;$('tek').classList.remove('bezig');FX.win();$('tdl').focus({preventScroll:true})}
  catch(e){if(n==tnr){console.error(e);$('tnm').textContent='Dat lukte niet. Probeer het nog eens!';$('tek').classList.remove('bezig')}}}
 const APPEL=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
 $('tdl').onclick=async()=>{const p=tpdf;if(!p)return;try{const dl=window.claude?.use&&await window.claude.use('downloads');if(dl)await dl.save({filename:p.naam,data:p.blob});
@@ -2201,7 +2208,7 @@ ui();setKid();fill();who();stage();size();C.forEach((_,i)=>icon(i));$('load').re
 }
 </script><button id="versie" tabindex="-1"></button>
 <script>{/* webapp: haalt een nieuwe versie op, laat dat zien en start op het beginscherm vanzelf opnieuw */
-const V='Versie '+"28 dec 12.34",e=document.getElementById('versie'),sw=navigator.serviceWorker,zeg=(t,b)=>{e.textContent=t;e.className=b?'bezig':''};let klaar=0,vraag=0;zeg(V);
+const V='Versie '+"28 dec 14.19",e=document.getElementById('versie'),sw=navigator.serviceWorker,zeg=(t,b)=>{e.textContent=t;e.className=b?'bezig':''};let klaar=0,vraag=0;zeg(V);
 const kijk=()=>sw?.controller?.postMessage('kijk'),start=()=>{try{sessionStorage.wbnieuw=1}catch(x){}location.reload()};
 if(sw&&location.protocol!='file:'){sw.register('sw.js').then(r=>r.update()).catch(()=>{});sw.addEventListener('message',({data:d})=>{
  if(d.s=='bezig')zeg('Nieuwe versie ophalen… '+Math.round(d.p*100)+'%',1);
