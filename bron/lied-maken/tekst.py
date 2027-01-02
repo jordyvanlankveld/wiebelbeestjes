@@ -1,37 +1,39 @@
 # ---- namen: klankschrift en plek van elke lettergreep in zestiende noten (min = opmaat)
-N={'Dommelbloem':'dˈɔməlblum','Stegobloem':'stˈeːɣoːblum','Zeilosaurus':'zˈɛɪloːsˌʌʊrɵs','Sokkamon':'sˈɔkaːmɔn','Gaapjak':'ɣˈaːpjɑk','Slakkamon':'slˈɑkaːmɔn','Slangemon':'slˈɑŋəmɔn','Stroomamon':'strˈoːmaːmɔn','Bubbeldraak':'bˈɵbəldraːk','Ritsspook':'rˈɪtspoːk','Pluisbol':'plˈœysbɔl','Taartbij':'tˈaːrtbɛɪ','Emmerkrab':'ˈɛmərkrɑp','Parakwal':'pˈaːraːkʋɑl','Sokvis':'sˈɔkfɪs','Theedraak':'tˈeːdraːk','Toostie':'tˈoːsti','Popkip':'pˈɔpkɪp','Slaapschaap':'slˈaːpsxaːp','Toetermol':'tˈutərmɔl','Stoelamon':'stˈulaːmɔn','Slabberieonio':'slˈɑbəriˈoːniˌoː','Bekermon':'bˈeːkərmɔn','Vulcanomon':'vɵlkˈaːnoːmɔn','Huismon':'hˈœysmɔn','Plonshoorn':'plˈɔnshoːrn','Diplomon':'dˈiploːmɔn','Stokstaartie':'stˈɔkstaːrti','Automon':'ˈʌʊtoːmɔn','Kerstballetje':'kˈɛrstbɑlətʲə','Cadeaubonbon':'kaːdˈoːbɔmbɔn','Bomamon':'bˈɔmaːmɔn','Trainamon':'trˈeːnaːmɔn','Diramon':'dˈiraːmɔn','Pandamon':'pˈɑndaːmɔn','Paddenstoelie':'pˈɑdənstuli','Chipsamon':'ʃˈɪpsaːmɔn','Potloodamon':'pˈɔtloːdaːmɔn','Kerstmanamon':'kˈɛrstmɑnaːmɔn','Kerstboomamon':'kˈɛrstboːmaːmɔn','Kasteelamon':'kɑstˈeːlaːmɔn','Pietje Pietje':'pˈitʲə pˈitʲə','Boekje':'bˈukjə','Poesje Poesje':'pˈuʃə pˈuʃə','Puzzel':'pˈɵzəl','Plantamon':'plˈɑntaːmɔn','Lampamon':'lˈɑmpaːmɔn','Boomamon':'bˈoːmaːmɔn','Vuurwerkamon':'vˈyːrʋɛrkaːmɔn','Liedjesamon':'lˈitʲəsaːmɔn','Dartamon':'dˈɑrtaːmɔn','Toetjesmon':'tˈutʲəsmɔn','Magneetamon':'mɑxnˈeːtaːmɔn','Spinnenbakker':'spˈɪnəbˌɑkər','Trompetamon':'trɔmpˈɛtaːmɔn','Raceautomon':'rˈeːsʌʊtoːmɔn','Stiftamon':'stˈɪftaːmɔn','Stickeramon':'stˈɪkəraːmɔn','Flying Kiwi':'flˈɑjɪŋ kˈiʋi','Opa Skittelteen':'ˈoːpaː skˈɪtəltˌeːn','Trampolinamon':'trɑmpoːlˈinaːmɔn','Vossie':'vˈɔsi','Stuiterballamon':'stˈœytərbˌɑlaːmɔn','Paardamon':'pˈaːrdaːmɔn','Beramon':'bˈeːraːmɔn','Tijgeramon':'tˈɛɪɣəraːmɔn','Schroefmachinamon':'sxrˈufmaːʃˌinaːmɔn','Vissamon':'vˈɪsaːmɔn','Gereedschapskistamon':'ɣərˈeːtsxɑpskˌɪstaːmɔn','Wolkamon':'ʋˈɔlkaːmɔn','Banana':'baːnˈaːnaː','Badeendamon':'bˈɑteːndaːmɔn','Walvisamon':'ʋˈɑlfɪsaːmɔn','Inktvisamon':'ˈɪŋktfɪsaːmɔn','Zeepaardamon':'zˈeːpaːrdaːmɔn','Bootamon':'bˈoːtaːmɔn'}
+N={'Dommelbloem':'dˈɔməlblum','Stegobloem':'stˈeːɣoːblum','Zeilosaurus':'zˈɛɪloːsˌʌʊrɵs','Gaapjak':'ɣˈaːpjɑk','Bubbeldraak':'bˈɵbəldraːk','Ritsspook':'rˈɪtspoːk','Pluisbol':'plˈœysbɔl','Taartbij':'tˈaːrtbɛɪ','Emmerkrab':'ˈɛmərkrɑp','Parakwal':'pˈaːraːkʋɑl','Sokvis':'sˈɔkfɪs','Theedraak':'tˈeːdraːk','Toostie':'tˈoːsti','Popkip':'pˈɔpkɪp','Slaapschaap':'slˈaːpsxaːp','Toetermol':'tˈutərmɔl','Slabberieonio':'slˈɑbəriˈoːniˌoː','Plonshoorn':'plˈɔnshoːrn','Stokstaartie':'stˈɔkstaːrti','Kerstballetje':'kˈɛrstbɑlətʲə','Cadeaubonbon':'kaːdˈoːbɔmbɔn','Paddenstoelie':'pˈɑdənstuli','Pietje Pietje':'pˈitʲə pˈitʲə','Boekje':'bˈukjə','Poesje Poesje':'pˈuʃə pˈuʃə','Puzzel':'pˈɵzəl','Spinnenbakker':'spˈɪnəbˌɑkər','Flying Kiwi':'flˈɑjɪŋ kˈiʋi','Opa Skittelteen':'ˈoːpaː skˈɪtəltˌeːn','Vossie':'vˈɔsi','Banana':'baːnˈaːnaː'}
+# nieuwe namen van januari 2027
+N.update({'Toetertuf':'tˈutərtɵf','Badderbubbel':'bˈɑdərbˌɵbəl','Kwekkerdekwak':'kʋˈɛkərdəkʋˌɑk','Luchtikus':'lˈɵxtikɵs','Slurpbeker':'slˈɵrpbeːkər','Knuffelbrom':'knˈɵfəlbrɔm','Boemeltje':'bˈuməltʲə','Boomerik':'bˈoːmərɪk','Toetboot':'tˈutboːt','Boterhampie':'bˈoːtərhˌɑmpi','Krakelchip':'krˈaːkəlʃɪp','Croissantino':'krʋɑsɑntˈinoː','Dartel':'dˈɑrtəl','Diplodoetje':'dˈiploːdˌutʲə','Dierelier':'dˈirəlˌir','Doosje Droom':'dˈoːʃə drˈoːm','Graafridder':'ɣrˈaːfrɪdər','Klusjeskist':'klˈɵʃəskɪst','Girafferik':'ɣirˈɑfərɪk','Leeuwenbloem':'lˈeːuənblum','Zebrastreep':'zˈeːbraːstreːp','Hekkiepekkie':'hˈɛkipˌɛki','Huppelhuis':'hˈɵpəlhœys','Inktopus':'ˈɪŋktoːpɵs','Kasteelkanjer':'kɑstˈeːlkˌɑnjər','Dennie Den':'dˈɛni dˈɛn','Hohoho-man':'hˈoːhoːhˌoːmɑn','Kokkerel':'kˌɔkərˈɛl','Krokohapje':'krˈoːkoːhˌɑpjə','Knipperlampje':'knˈɪpərlɑmpjə','Zingeling':'zˈɪŋəlˌɪŋ','Plakkie Magneet':'plˈɑki mɑxnˈeːt','Galoppertje':'ɣaːlˈɔpərtʲə','Pandapoef':'pˈɑndaːpuf','Plantastisch':'plɑntˈɑstis','Krabbelpunt':'krˈɑbəlpɵnt','Bakkie Bah':'bˈɑki bˈɑː','Vroemvroem':'vrˈumvrˌum','Zwierewaai':'zʋˈirəʋˌaːj','Goudkistje':'ɣˈʌʊtkɪʃə','Stampschoen':'stˈɑmpsxun','Schroevendraak':'sxrˈuvəndraːk','Slakkedoor':'slˈɑkədoːr','Sissewis':'sˈɪsəʋɪs','Sokkiewokkie':'sˈɔkiʋˌɔki','Plakkerdeplak':'plˈɑkərdəplˌɑk','Stiftje Stip':'stˈɪftʲə stˈɪp','Stoeltje Wiebel':'stˈultʲə ʋˈibəl','Takkiewiek':'tˈɑkiʋik','Zapperdezap':'zˈɑpərdəzˌɑp','Stuiterstip':'stˈœytərstɪp','Tijgerbrul':'tˈɛɪɣərbrɵl','Toetje Toef':'tˈutʲə tˈuf','Tjoeketrein':'tjˈukətrɛɪn','Boingoloos':'bˈɔjŋoːloːs','Tetteretet':'tˌɛtərətˈɛt','Oehoeboe':'ˈuhubˌu','Blubvis':'blˈɵpfɪs','Fladderstaart':'flˈɑdərstaːrt','Vliegerik':'vlˈiɣərɪk','Vulkaboem':'vˌɵlkaːbˈum','Knalpijl':'knˈɑlpɛɪl','Walter Walvis':'ʋˈɑltər ʋˈɑlfɪs','Rolletje Rits':'rˈɔlətʲə rˈɪts','Wolkie Plens':'ʋˈɔlki plˈɛns','Zeepaardje Hop':'zˈeːpaːrtʲə hˈɔp','Kronamon':'krˈoːnaːmɔn','Kipvingermon':'kˈɪpfɪŋərmɔn'})
 P={2:[0,2],3:[0,2,4],4:[0,2,4,6],5:[0,2,3,4,6],6:[0,2,3,4,6,8]}
-PS={'Slabberieonio':[0,2,3,4,6,8],'Opa Skittelteen':[0,2,4,6,8],'Pietje Pietje':[0,2,4,6],'Poesje Poesje':[0,2,4,6],'Flying Kiwi':[0,2,4,6],'Spinnenbakker':[0,2,4,6],'Kerstballetje':[0,2,3,4],'Stokstaartie':[0,2,4],'Banana':[-1,0,2],'Vulcanomon':[-1,0,2,4],'Cadeaubonbon':[-1,0,2,4],'Kasteelamon':[-1,0,2,4],'Magneetamon':[-1,0,2,4],'Trompetamon':[-1,0,2,4],'Trampolinamon':[0,1,2,4,6],'Raceautomon':[0,2,4,6],'Gereedschapskistamon':[-1,0,2,3,4,6],'Schroefmachinamon':[0,2,3,4,6]}
+PS={'Girafferik':[-1,0,2,4],'Kasteelkanjer':[-1,0,2,4],'Galoppertje':[-1,0,2,4],'Plantastisch':[-1,0,2],'Leeuwenbloem':[0,1,2,4],'Plakkie Magneet':[0,2,3,4],'Zeepaardje Hop':[0,2,3,4],'Rolletje Rits':[0,2,3,4],'Slabberieonio':[0,2,3,4,6,8],'Opa Skittelteen':[0,2,4,6,8],'Pietje Pietje':[0,2,4,6],'Poesje Poesje':[0,2,4,6],'Flying Kiwi':[0,2,4,6],'Spinnenbakker':[0,2,4,6],'Kerstballetje':[0,2,3,4],'Stokstaartie':[0,2,4],'Banana':[-1,0,2],'Cadeaubonbon':[-1,0,2,4]}
 # ---- vulzinnetjes: (tekst, klank, plekken)
 def v(t,p,*o):return (t,p,list(o))
 VERS=[
- ['Dommelbloem',0],['Stegobloem',8],['Plantamon',16],['Boomamon',24],'/',
- ['Paddenstoelie',0],['Pandamon',8],v('lekker dansen in de zon!','lˈɛkər dˈɑnsən ɪn də zˈɔn',16,18,20,22,24,26,28),'/',
- ['Vossie',0],['Tijgeramon',8],['Beramon',16],['Paardamon',24],'/',
- ['Diramon',0],['Stokstaartie',8],v('springt tot boven de ballon!','sprˈɪŋt tɔt bˈoːvən də bɑlˈɔn',16,18,20,22,24,26,28),'/',
+ ['Dommelbloem',0],['Stegobloem',8],['Plantastisch',16],['Boomerik',24],'/',
+ ['Paddenstoelie',0],['Pandapoef',8],v('lekker dansen in de zon!','lˈɛkər dˈɑnsən ɪn də zˈɔn',16,18,20,22,24,26,28),'/',
+ ['Vossie',0],['Tijgerbrul',8],['Knuffelbrom',16],['Galoppertje',24],'/',
+ ['Dierelier',0],['Stokstaartie',8],v('springt tot boven de ballon!','sprˈɪŋt tɔt bˈoːvən də bɑlˈɔn',16,18,20,22,24,26,28),'/',
  ['Poesje Poesje',0],['Pietje Pietje',8],['Slaapschaap',16],['Pluisbol',24],'/',
  ['Popkip',0],['Theedraak',8],v('en die gekke, gekke','ɛn di ɣˈɛkə ɣˈɛkə',14,15,16,18,20,22),['Toetermol',24],'/',
  'HOOK',
- ['Banana',0],['Flying Kiwi',8],['Toetjesmon',16],['Chipsamon',24],'/',
+ ['Banana',0],['Flying Kiwi',8],['Toetje Toef',16],['Krakelchip',24],'/',
  ['Taartbij',0],['Toostie',8],['Spinnenbakker',16],v('lekker, lekker!','lˈɛkər lˈɛkər',24,26,28,30),'/',
  ['Opa Skittelteen',0],v('die danst op één been!','di dˈɑnst ɔp ˈeːn bˈeːn',14,16,20,24,28),'/',
  ['Slabberieonio',0],v('die kwijlt en roept: yo, yo, yo!','di kʋˈɛɪlt ɛn rˈupt jˈoː jˈoː jˈoː',14,16,18,20,24,26,28),'/',
  'HOOK',
- ['Sokvis',0],['Vissamon',8],['Walvisamon',16],['Inktvisamon',24],'/',
- ['Zeepaardamon',0],['Badeendamon',8],v('varen maar met','vˈaːrən mˈaːr mɛt',16,18,20,22),['Bootamon',24],'/',
+ ['Sokvis',0],['Blubvis',8],['Walter Walvis',16],['Inktopus',24],'/',
+ ['Zeepaardje Hop',0],['Kwekkerdekwak',8],v('varen maar met','vˈaːrən mˈaːr mɛt',16,18,20,22),['Toetboot',24],'/',
  ['Emmerkrab',0],v('en','ɛn',6),['Parakwal',8],['Plonshoorn',16],v('spettert overal!','spˈɛtərt ˈoːvərɑl',20,22,24,26,28),'/',
- ['Bekermon',0],['Bomamon',8],['Slangemon',16],v('en','ɛn',22),['Automon',24],'/',
- v('Raam op!','rˈaːm ˈɔp',0,4),v('Raam op!','rˈaːm ˈɔp',8,12),v('Kijk, daar komt','kˈɛɪk dˈaːr kˈɔmt',16,18,20),['Vulcanomon',24],'/',
- ['Sokkamon',0],['Slakkamon',8],['Huismon',16],['Diplomon',24],'/',
- ['Zeilosaurus',0],['Trainamon',8],v('Boem! Boem!','bˈum bˈum',16,20),['Vuurwerkamon',24],'/',
- ['Stroomamon',0],['Lampamon',8],['Magneetamon',16],['Raceautomon',24],'/',
+ ['Slurpbeker',0],['Boemeltje',8],['Sissewis',16],v('en','ɛn',22),['Toetertuf',24],'/',
+ v('Raam op!','rˈaːm ˈɔp',0,4),v('Raam op!','rˈaːm ˈɔp',8,12),v('Kijk, daar komt','kˈɛɪk dˈaːr kˈɔmt',16,18,20),['Vulkaboem',24],'/',
+ ['Sokkiewokkie',0],['Slakkedoor',8],['Huppelhuis',16],['Diplodoetje',24],'/',
+ ['Zeilosaurus',0],['Tjoeketrein',8],v('Boem! Boem!','bˈum bˈum',16,20),['Knalpijl',24],'/',
+ ['Zapperdezap',0],['Knipperlampje',8],['Plakkie Magneet',16],['Vroemvroem',24],'/',
  'HOOK',
  ['Bubbeldraak',0],v('en','ɛn',6),['Ritsspook',8],['Gaapjak',16],v('die is er ook!','di ˈɪs ər ˈoːk',22,24,26,28),'/',
- ['Potloodamon',0],['Stiftamon',8],['Stickeramon',16],['Dartamon',24],'/',
- ['Boekje',0],['Puzzel',8],['Kasteelamon',16],['Stoelamon',24],'/',
- ['Trompetamon',0],['Liedjesamon',8],['Stuiterballamon',16],['Trampolinamon',24],'/',
- ['Schroefmachinamon',0],['Gereedschapskistamon',8],['Wolkamon',16],v('weg is de zon!','ʋˈɛx ɪs də zˈɔn',24,26,27,28),'/',
- ['Kerstballetje',0],['Cadeaubonbon',8],['Kerstmanamon',16],['Kerstboomamon',24],'/',
+ ['Krabbelpunt',0],['Stiftje Stip',8],['Plakkerdeplak',16],['Dartel',24],'/',
+ ['Boekje',0],['Puzzel',8],['Kasteelkanjer',16],['Stoeltje Wiebel',24],'/',
+ ['Tetteretet',0],['Zingeling',8],['Stuiterstip',16],['Boingoloos',24],'/',
+ ['Schroevendraak',0],['Klusjeskist',8],['Wolkie Plens',16],v('weg is de zon!','ʋˈɛx ɪs də zˈɔn',24,26,27,28),'/',
+ ['Kerstballetje',0],['Cadeaubonbon',8],['Hohoho-man',16],['Dennie Den',24],'/',
  v('Wie heeft dit hele spel bedacht?','ʋˈi heːft dɪt hˈeːlə spˈɛl bədˈɑxt',0,2,3,4,6,8,10,12),v('Jona!','jˈoːnaː',16,19),v('Jona!','jˈoːnaː',24,27),'/',
  v('Jona heeft de superkracht!','jˈoːnaː hˈeːft də sˈypərkrɑxt',0,2,4,6,8,10,12),v('Jona!','jˈoːnaː',16,19),v('Jona!','jˈoːnaː',24,27),'/',
  'HOOK']
@@ -69,9 +71,10 @@ if _o.path.exists(_f):
     from piper.phonemize_espeak import EspeakPhonemizer as _E
     _P=_E();_es=lambda t:''.join(sum(_P.phonemize('nl',t),[]))
     GETALK=_es(GETAL).replace('zˌeːvənt','zˈeːvənt')
+    if AANTAL==101:GETALK='hˌɔndərdˈeːn'
     if AANTAL==76:GETALK='zˈɛs ɛn zˈeːvəntəx'
     def _kern(p):return len(_r.findall('(?:ɛɪ|œy|ʌʊ|ɑu|[aɑeɛiɪoɔuʊyʏøœəɵʌɐ])ː?',p))
-    N.update({'Wc-papiermon':'ʋeːsˈeːpaːpiːrmɔn'},Badamon='bˈɑdaːmɔn',Schatkistamon='sxˈɑtkɪstaːmɔn',Kokamon='kˈɔkaːmɔn',Prullenbakkamon='prˈɵlənbɑkaːmɔn',Stokkamon='stˈɔkaːmɔn',Schaatsamon='sxˈaːtsaːmɔn',Genkormon='ɣˈɛŋkɔrmɔn',Coronamon='koːrˈoːnaːmɔn',Croissantjesmon='krʋɑsˈɑntʲəsmɔn',Schoenamon='sxˈunaːmɔn',Hekkenmon='hˈɛkənmɔn',Krokodillenmon='kroːkoːdˈɪlənmɔn',Broodtamon='brˈoːtaːmɔn',Giraffamon='ɣirˈɑfaːmɔn',Graszebramon='ɣrˈɑsseːbraːmɔn',Grasleeuwamon='ɣrˈɑsleːuaːmɔn',Graspolletje='ɣrˈɑspɔlətʲə',Dozamon='dˈoːzaːmɔn',Viezeluier='vˈizəlˌœyər',Ballonamon='bɑlˈɔnaːmɔn',Vliegeramon='vlˈiɣəraːmɔn')
+    N.update(Graspolletje='ɣrˈɑspɔlətʲə',Viezeluier='vˈizəlˌœyər')
     for n in NIEUW:
         if n not in N:
             p=_es(n)

@@ -10,7 +10,7 @@ E('<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@800;90
 h=re.sub(r'<meta name="claude:search"[^>]*>\n?','',h)
 import sys
 U=(sys.argv[1] if len(sys.argv)>1 else 'https://JOUW-ADRES.nl').rstrip('/')+'/'
-B='Loop over acht eilanden, vaar, vlieg, duik, puzzel en vang '+AANTAL+' zelfbedachte beestjes. Een vrolijk 3D-spel met een eigen themalied en een rap, voor controller, toetsenbord en muis.'
+B='Loop over negen eilanden, vaar, vlieg, duik, puzzel en vang '+AANTAL+' zelfbedachte beestjes. Een vrolijk 3D-spel met een eigen themalied en een rap, voor controller, toetsenbord en muis.'
 E('<title>Wiebelbeestjes</title>',f'''<title>Wiebelbeestjes</title>
 <meta name="description" content="{B}">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">

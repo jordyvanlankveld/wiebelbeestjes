@@ -1,7 +1,7 @@
 /* Tekenmachine: maakt van elk 3D-beestje een kleurplaat (lijntekening) en pakt die in als A4-pdf.
    Er is geen lijst met tekeningen: alles komt uit C in beestjes.js, dus een nieuw beestje heeft vanzelf een kleurplaat. */
 const Tekenmachine=({R,icoon,naam})=>{
-/* een nummer is het beestje + 1000 keer de vorm: 0 gewoon, 1 geëvolueerd, 2 super */
+/* een nummer is het beestje + 1000 keer de vorm: 0 gewoon, 1 geëvolueerd, 2 met kroon, 3 hoogste vorm */
 const kap=(v,a,b)=>Math.max(a,Math.min(b,v)),tik=()=>new Promise(r=>setTimeout(r));
 /* ---- 1. beestje van voren in drie lagen: kleur, richting van het vlak, diepte ---- */
 let lagen=null;
