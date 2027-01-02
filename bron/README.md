@@ -1,14 +1,14 @@
 # Bron van Wiebelbeestjes: stem, rap en bouwscripts
 
-Hier staat alles waarmee de stem, de liedjes en `index.html` zijn gemaakt, in de stand van **31 december 2026** (100 beestjes, commit `a943e37`).
+Hier staat alles waarmee de stem, de liedjes en `index.html` zijn gemaakt, in de stand van het spel op branch `spel`. Het bouwscript levert precies de `index.html` op die live staat, op het versienummer na.
 
-> **Let op:** branch `spel` is nieuwer. Veel beestjes heten daar anders. Zet de uitkomst van deze scripts dus niet zomaar op `spel`, en draai `lied-maken/zetonline.sh` niet: dat vervangt de hele website door deze oudere versie.
+> **Let op:** draai `lied-maken/zetonline.sh` niet. Dat vervangt de hele website in één keer.
 
 ## Wat staat waar
 
 | Map | Inhoud |
 |---|---|
-| `lied-maken/` | De volledige map met scripts, ongewijzigd. Bevat vaste paden van de computer waarop ze zijn gemaakt. |
+| `lied-maken/` | De volledige map met scripts. Bevat vaste paden van de computer waarop ze zijn gemaakt. |
 | `spel/` | De losse bronbestanden: `index.html`, `beestjes.js`, `tekenen.js`, `liedjes.js`, `stem.js`, `three.min.js`, het geluid en de plaatjes. |
 | `aanvulling/` | Bestanden die de scripts nodig hebben maar die niet in `lied-maken/` zaten. |
 | `opzetten.sh` | Maakt een werkmap, past de paden aan en haalt pakketten en stemmen op. |
@@ -53,7 +53,7 @@ Instellingen van de spelstem (`maak1` in `spelstem.py`):
 
 ## Versies
 
-Python 3.13.18, Node 22.24.0, ffmpeg 6.1.1 (met `libmp3lame`). De Python-pakketten staan in `requirements.txt`. Gemaakt en getest op Linux; op een Mac is het niet geprobeerd. `snel.sh`, `tb*.sh` en `maak.sh` gebruiken `sed -i` zoals op Linux en hebben op een Mac `gnu-sed` nodig.
+Python 3.13.18, Node 22.24.0, ffmpeg 6.1.1 (met `libmp3lame`). De Python-pakketten staan in `requirements.txt`. Gemaakt op Linux; de stem, de rap en het bouwscript zijn ook op een Mac met Python 3.12 gedraaid. `snel.sh`, `tb*.sh` en `maak.sh` gebruiken `sed -i` zoals op Linux en hebben op een Mac `gnu-sed` nodig.
 
 ## Opnieuw maken
 
@@ -99,13 +99,12 @@ De opname duurde op een computer met 4 kernen ongeveer 5 minuten. Er zit wat toe
 ## Een naam toevoegen of veranderen
 
 1. Pas de naam aan in `spel/beestjes.js`.
-2. Zet de uitspraak van een beestje in `N.update(...)` in `tekst.py`, die van een evolutie in `EV` in `spelstem.py`. Dat is klankschrift (IPA); `ˈ` staat vóór de klemtoon. Zonder regel in `EV` raadt espeak-ng de uitspraak.
+2. Zet de uitspraak van een beestje in `N.update(...)` in `tekst.py`, die van een evolutie in `EV` en van een hoogste evolutie in `TP` in `spelstem.py`. Dat is klankschrift (IPA); `ˈ` staat vóór de klemtoon. Zonder regel in `EV` raadt espeak-ng de uitspraak.
 3. Een nieuw beestje krijgt vanzelf een regel in de rap. Staat een oude naam in `VERS` in `tekst.py`, verander hem daar ook.
 4. Maak de stem en de rap opnieuw.
 
 ## Wat ontbreekt
 
-- **De bron van de nieuwere versie.** De wijzigingen van 2 januari (Nachteiland, Kipvingermon en de nieuwe namen) staan alleen in de gebouwde `index.html` op `spel`, niet in `bron/spel/`. De opgenomen stem kent 68 van de 101 beestjesnamen en 68 evoluties daar nog niet, en voor die namen staat hier nog geen uitspraak.
 - **Stappen van vóór `p41.py`.** `p41.py` t/m `p47.py` en hun beginbestanden (`v40*`, `v45`, `v46` in `aanvulling/`) zitten er ter informatie bij. Oudere stappen niet. Voor het bouwen is dit allemaal niet nodig: dat begint bij `p48.py`.
 - **Hulpmiddelen om te testen.** De luistertest (`keur.py`, `keurstem.py`, `hoor.py`) heeft daarnaast `sherpa-onnx` 2.0.4 nodig en het model [sherpa-onnx-whisper-small](https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models). De `.js`-tests hebben Playwright met Chromium nodig.
 - **Bewust weggelaten:** de stemmodellen, de Python-omgeving, tussenopnames (`.wav`) en `Wiebelbeestjes.html` (die maakt `een.py` zelf).
