@@ -1,0 +1,1 @@
+sed -i 's/window.GAME={get zee/window.GAME={get mus(){return mus},get lnr(){return lnr},toLied,lStop,get plek(){return plek},get lster(){return lster},get jy(){return jy},get zee/' /tmp/claude-0/s/853247216744/scratchpad/tst/index.html

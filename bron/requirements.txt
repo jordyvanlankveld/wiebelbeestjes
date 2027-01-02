@@ -1,0 +1,10 @@
+# Python 3.13.18. Nodig om de stem en de liedjes te maken.
+piper-tts==1.9.2
+onnx==1.24.0
+onnxruntime==1.32.0
+numpy==2.5.5
+scipy==1.18.1
+pyworld==0.3.5
+soundfile==0.14.0
+# pyworld leest zijn versie via pkg_resources uit setuptools
+setuptools==79.0.1
