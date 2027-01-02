@@ -112,10 +112,10 @@ def rap():
             rph+=(', ' if rph else '')+ph;rts+=ts;cur.append((ts[0] if nm is False else s+sw(x[1]),x[0]))
             if nm:namen.append([round(s+sw(x[1]),3),x[0]])
             # dubbel op het laatste woord van de regel
-            if o[-1]>=26 or x[0]=='Jona!':
+            if o[-1]>=24 or x[0]=='Jona!':
                 for k,(sk,fo,p) in enumerate(((NAT,1.18,-.6),(RON,1.02,.6))):J.append(('m',(sk,ph+'!',[z+.012*(k+1) for z in ts],e),dict(rek=1.5,r=fo,seed=len(J))));wie.append(('koor',.4,p))
     tot=m;deel.append(('o',m,3));B=Band((tot+5)*bar)
-    PR=[(1*bar,'jˈoː! dˈɪt ɪs də rˈɛp fɑn jˈoːnaː!','Yo! Dit is de rap van Jona!'),(2*bar+2.1*b,GETALK+' bˈeːstʲəs! dˈaːr ɣˈaːn ʋə!',GETAL.capitalize()+' beestjes! Daar gaan we!'),((tot)*bar+.2*b,'pfˈuː! '+GETALK+'! ɪk bɛn hˈeːləmaːl bˈœytən ˈaːdəm!','Pfoe! '+GETAL.capitalize()+'! Ik ben helemaal buiten adem!')]
+    PR=[(1*bar,'jˈoː! dˈɪt ɪs də rˈɛp fɑn jˈoːnaː!','Yo! Dit is de rap van Jona!'),(2*bar+2.1*b,GETALK+' bˈeːstʲəs! dˈu jə mˈeː?',GETAL.capitalize()+' beestjes! Doe je mee?'),((tot)*bar+.2*b,'pfˈuː! '+GETALK+'! ɛn ˈidərˌeːn deːt mˈeː!','Pfoe! '+GETAL.capitalize()+'! En iedereen deed mee!')]
     for t,ph,tx in PR:J.append(('p',(PIM,ph,1.0,1.07),{}));wie.append(('praat',t,tx));
     regels.extend([[round(t,3),tx]] for t,_,tx in PR)
     KS=[];G=[('Am',45),('Am',45),('F',41),('G',43)];ri=[(0,69),(3,72),(6,76),(8,74),(11,72),(14,69)]

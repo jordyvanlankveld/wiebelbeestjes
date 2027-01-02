@@ -100,8 +100,8 @@ De opname duurde op een computer met 4 kernen ongeveer 5 minuten. Er zit wat toe
 
 1. Pas de naam aan in `spel/beestjes.js`.
 2. Zet de uitspraak van een beestje in `N.update(...)` in `tekst.py`, die van een evolutie in `EV` en van een hoogste evolutie in `TP` in `spelstem.py`. Dat is klankschrift (IPA); `ˈ` staat vóór de klemtoon. Zonder regel in `EV` raadt espeak-ng de uitspraak.
-3. Een nieuw beestje krijgt vanzelf een regel in de rap. Staat een oude naam in `VERS` in `tekst.py`, verander hem daar ook.
-4. Maak de stem en de rap opnieuw.
+3. Een nieuw beestje krijgt vanzelf een regel in de rap, maar die rijmt niet. Zet de naam daarom zelf in een rijmpaar in `VERS` in `tekst.py`. Staat een oude naam in `VERS`, verander hem daar ook. `python rijm.py` controleert of alles rijmt, past en precies één keer voorkomt.
+4. Maak de stem en de rap opnieuw. Komt er alleen iets bij, dan is `python spelstem.py nieuw` genoeg: dat neemt alleen de ontbrekende stukjes op. Is een uitspraak veranderd, draai dan `python spelstem.py` zonder `nieuw`.
 
 ## Wat ontbreekt
 
